@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jolt Physics"
+  short_description: "Use Jolt physics in Godot or standalone C++"
+  default_prompt: "Use $jolt-physics to set up or debug Jolt Physics in this project."

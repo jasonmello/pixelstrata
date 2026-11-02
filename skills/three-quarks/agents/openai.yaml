@@ -1,0 +1,4 @@
+interface:
+  display_name: "three.quarks VFX"
+  short_description: "Particle effects for three.js with three.quarks"
+  default_prompt: "Use $three-quarks to add this effect to the three.js game."

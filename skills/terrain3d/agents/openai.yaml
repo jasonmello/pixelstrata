@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terrain3D"
+  short_description: "Build large 3D terrains in Godot with Terrain3D"
+  default_prompt: "Use $terrain3d to set up and build the terrain for this Godot game."

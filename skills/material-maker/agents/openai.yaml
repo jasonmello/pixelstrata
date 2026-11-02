@@ -1,0 +1,4 @@
+interface:
+  display_name: "Material Maker"
+  short_description: "Author and export procedural 3D materials"
+  default_prompt: "Use $material-maker to create and export a procedural material for this game."

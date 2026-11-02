@@ -1,0 +1,20 @@
+Gamedev Forge
+Copyright 2026 Jason Mello
+
+Gamedev Forge is designed to work with, but does not include, awesome-gamedev-agent-skills
+(https://github.com/gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, by Abhishek
+Barali and contributors). It is installed separately from upstream as a dependency.
+
+The skills in skills/ document, but do not include code from, these third-party projects:
+Pixelorama, Material Maker, Terrain3D, Jolt Physics, three.quarks and godot-mcp (all MIT),
+and link to Gameplay Atlas (https://gameplayatlas.loopyhop.com/) without copying its content.
+
+PixelLab (https://pixellab.ai) and ElevenLabs (https://elevenlabs.io) are third-party
+services used through their public APIs/MCP servers. Game engine, framework, service and
+platform names are trademarks of their respective owners and are used for identification
+only. This project is not affiliated with or endorsed by any of them. Assets generated
+through these services are subject to each service's terms of use.
+
+The screenshots in docs/demo/ show Age of Silence: Roots and are Copyright (c) 2026
+Scraphead Games, all rights reserved. They are included only to illustrate this project and
+are NOT licensed under the Apache License 2.0.

@@ -1,0 +1,26 @@
+{
+  "name": "gamedev-forge",
+  "owner": {
+    "name": "Jason Mello"
+  },
+  "metadata": {
+    "description": "The planning, asset and tool layer for awesome-gamedev-agent-skills."
+  },
+  "plugins": [
+    {
+      "name": "gamedev-forge",
+      "source": "./",
+      "description": "Gamedev Forge: lifecycle, PixelLab art, ElevenLabs audio and 6 tool skills. Install gamedev@awesome-gamedev-agent-skills alongside it.",
+      "strict": false,
+      "skills": [
+        "./skills/gamedev-forge",
+        "./skills/godot-mcp",
+        "./skills/jolt-physics",
+        "./skills/material-maker",
+        "./skills/pixelorama",
+        "./skills/terrain3d",
+        "./skills/three-quarks"
+      ]
+    }
+  ]
+}
