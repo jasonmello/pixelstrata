@@ -1,5 +1,5 @@
 {
-  "name": "gamedev-forge",
+  "name": "questkiln",
   "owner": {
     "name": "Jason Mello"
   },
@@ -8,16 +8,16 @@
   },
   "plugins": [
     {
-      "name": "gamedev-forge",
+      "name": "questkiln",
       "source": "./",
-      "description": "Gamedev Forge: lifecycle, PixelLab art, ElevenLabs audio and 6 tool skills. Install gamedev@awesome-gamedev-agent-skills alongside it.",
+      "description": "QuestKiln: lifecycle, PixelLab art, ElevenLabs audio and 6 tool skills. Install gamedev@awesome-gamedev-agent-skills alongside it.",
       "strict": false,
       "skills": [
-        "./skills/gamedev-forge",
         "./skills/godot-mcp",
         "./skills/jolt-physics",
         "./skills/material-maker",
         "./skills/pixelorama",
+        "./skills/questkiln",
         "./skills/terrain3d",
         "./skills/three-quarks"
       ]

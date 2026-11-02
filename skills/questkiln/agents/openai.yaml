@@ -1,0 +1,4 @@
+interface:
+  display_name: "QuestKiln"
+  short_description: "Plan and build games with code, pixel art, audio"
+  default_prompt: "Use $questkiln to plan this game: ask the visual style first."

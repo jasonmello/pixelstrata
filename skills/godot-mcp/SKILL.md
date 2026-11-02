@@ -23,7 +23,7 @@ claude mcp add godot -e GODOT_PATH=/path/to/godot -- npx @coding-solo/godot-mcp
 ```
 
 Needs Node.js 18+ and Godot installed. `GODOT_PATH` is optional (auto-detected otherwise).
-`DEBUG=true` logs more. Gamedev Forge's plugin `.mcp.json` declares it already. Restart the
+`DEBUG=true` logs more. QuestKiln's plugin `.mcp.json` declares it already. Restart the
 client after adding it.
 
 ## Tools
@@ -53,7 +53,7 @@ Paths for scenes and textures are relative to the project (`res://` without the 
 `get_debug_output` → `stop_project`. Read errors and warnings, fix, run again. Report what ran
 and what didn't. Don't call a change done from code inspection alone.
 
-**Import a generated sprite (Forge):**
+**Import a generated sprite (QuestKiln):**
 1. Download PixelLab output into `assets/sprites/...` (path from `assets.json`).
 2. `create_scene` (`rootNodeType: "CharacterBody2D"`) or open the existing scene.
 3. `add_node` → `Sprite2D` or `AnimatedSprite2D`; `load_sprite` for a single texture. Build
@@ -77,4 +77,4 @@ and what didn't. Don't call a change done from code inspection alone.
 
 - https://github.com/Coding-Solo/godot-mcp
 - Related: `godot-nodes-scenes`, `godot-animation`, `godot-gdscript-headless-testing`,
-  `gamedev-forge` (import step).
+  `questkiln` (import step).

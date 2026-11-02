@@ -1,20 +1,20 @@
-# Gamedev Forge: Claude Code skills for making games
+# QuestKiln: Claude Code skills for making games
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Claude Code skills](https://img.shields.io/badge/Claude%20Code-agent%20skills-d97757)](https://docs.claude.com/en/docs/claude-code/skills)
 [![Godot 4](https://img.shields.io/badge/Godot-4.x-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
 [![PixelLab](https://img.shields.io/badge/pixel%20art-PixelLab-8a5cf6)](https://pixellab.ai)
 [![ElevenLabs](https://img.shields.io/badge/audio-ElevenLabs-black)](https://elevenlabs.io)
-[![GitHub stars](https://img.shields.io/github/stars/jasonmello/gamedev-forge?style=social)](https://github.com/jasonmello/gamedev-forge/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/jasonmello/questkiln?style=social)](https://github.com/jasonmello/questkiln/stargazers)
 
 **Make a whole game with Claude Code: plan it, generate pixel-art sprites and tilesets with
 PixelLab, generate sound effects, music and voices with ElevenLabs, and build it in Godot, Unity,
-Phaser or three.js.** Gamedev Forge is an open-source Agent Skills pack (also works as a Claude
+Phaser or three.js.** QuestKiln is an open-source Agent Skills pack (also works as a Claude
 Code plugin) that adds the planning, asset and tool layer to
 [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).
 
 ```bash
-npx skills add jasonmello/gamedev-forge
+npx skills add jasonmello/questkiln
 ```
 
 ![Age of Silence: Roots, a village at day built with Claude Code, PixelLab and Godot](docs/demo/roots-village-day.jpg)
@@ -28,14 +28,14 @@ npx skills add jasonmello/gamedev-forge
 
 *Age of Silence: Roots by Scraphead Games, an isometric village builder made with Claude Code in
 Godot 4, with pixel art from PixelLab, the game loop verified through godot-mcp, and audio from
-ElevenLabs. This is the workflow Gamedev Forge packages. Screenshots © Scraphead Games, all rights
+ElevenLabs. This is the workflow QuestKiln packages. Screenshots © Scraphead Games, all rights
 reserved; not covered by this repository's license.*
 
 awesome-gamedev-agent-skills teaches the agent how to **code** games: engine detection, 77
-engine, genre and discipline skills, and a router. Gamedev Forge adds what happens around the
+engine, genre and discipline skills, and a router. QuestKiln adds what happens around the
 code:
 
-1. **Plan first.** Forge always starts in plan mode and asks **which visual style** you want,
+1. **Plan first.** QuestKiln always starts in plan mode and asks **which visual style** you want,
    picks core mechanics from [Gameplay Atlas](https://gameplayatlas.loopyhop.com/), and shows a
    plan with a credit estimate before anything is generated.
 2. **Build in phases with gates:** Setup → Concept → Prototype → Vertical slice → Production →
@@ -52,7 +52,7 @@ code:
 
 | Skill | What it does |
 |-------|--------------|
-| `gamedev-forge` | entry point: plan mode, style first, lifecycle, PixelLab + ElevenLabs pipeline, manifest |
+| `questkiln` | entry point: plan mode, style first, lifecycle, PixelLab + ElevenLabs pipeline, manifest |
 | `pixelorama` | [Pixelorama](https://github.com/Orama-Interactive/Pixelorama): clean up pixel art, CLI spritesheet export |
 | `material-maker` | [Material Maker](https://github.com/RodZill4/material-maker): procedural materials written as JSON, CLI export to Godot/Unity/Unreal |
 | `terrain3d` | [Terrain3D](https://github.com/TokisanGames/Terrain3D): large terrains in Godot, heightmaps, foliage, runtime edits |
@@ -66,7 +66,7 @@ Publishing to itch.io and Steam comes from the dependency's `itch-publish` and `
 
 ```
 "make a cozy farming game"
-   └─ gamedev-forge (plan mode)
+   └─ questkiln (plan mode)
         1. visual style?  ─► pixel-16bit · hi-bit · pixel-in-3D · low-poly · toon · ... (references/visual-styles.md)
         2. mechanics      ─► Gameplay Atlas: farming-*, relationships-*        (references/gameplay-atlas.md)
         3. plan           ─► stack, slice scope, assets.json draft, credit estimate ─► you approve
@@ -79,7 +79,7 @@ Publishing to itch.io and Steam comes from the dependency's `itch-publish` and `
 Project memory lives in files, not the chat: `CLAUDE.md` (from the included template),
 `docs/gdd.md`, `assets.json` and `docs/devlog.md`. You can clear the conversation between phases
 without losing anything, which keeps token use low. Full lifecycle:
-[`claude-code-workflow.md`](skills/gamedev-forge/references/claude-code-workflow.md).
+[`claude-code-workflow.md`](skills/questkiln/references/claude-code-workflow.md).
 
 ## Install
 
@@ -89,15 +89,15 @@ Pick **one** method.
 
 ```bash
 npx skills add gamedev-skills/awesome-gamedev-agent-skills -a claude-code -g   # dependency
-npx skills add jasonmello/gamedev-forge -a claude-code -g
+npx skills add jasonmello/questkiln -a claude-code -g
 ```
 
 **Script.** It installs the awesome-gamedev dependency from upstream if missing, copies the
-Forge skills to `~/.claude/skills` (backing up any you changed), and adds missing MCP servers:
+QuestKiln skills to `~/.claude/skills` (backing up any you changed), and adds missing MCP servers:
 
 ```bash
-git clone https://github.com/jasonmello/gamedev-forge
-cd gamedev-forge && ./install.sh
+git clone https://github.com/jasonmello/questkiln
+cd questkiln && ./install.sh
 ```
 
 **Claude Code plugins** (install both):
@@ -105,41 +105,41 @@ cd gamedev-forge && ./install.sh
 ```bash
 claude plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
 claude plugin install gamedev@awesome-gamedev-agent-skills
-claude plugin marketplace add jasonmello/gamedev-forge
-claude plugin install gamedev-forge@gamedev-forge
+claude plugin marketplace add jasonmello/questkiln
+claude plugin install questkiln@questkiln
 ```
 
 Then add the keys and MCP servers you want
-([`setup.md`](skills/gamedev-forge/references/setup.md)):
+([`setup.md`](skills/questkiln/references/setup.md)):
 
 ```bash
 export PIXELLAB_API_KEY=...     # pixel art
 export ELEVENLABS_API_KEY=...   # audio
-python3 ~/.claude/skills/gamedev-forge/scripts/forge_doctor.py
+python3 ~/.claude/skills/questkiln/scripts/doctor.py
 ```
 
 ## Use
 
 ```
-/gamedev-forge I want to make a small roguelike about a lighthouse keeper
+/questkiln I want to make a small roguelike about a lighthouse keeper
 ```
 
 The audio generator also works on its own:
 
 ```bash
-python3 skills/gamedev-forge/scripts/elevenlabs_gen.py sfx "short 8-bit coin pickup" -o coin.mp3 --duration 0.6
-python3 skills/gamedev-forge/scripts/elevenlabs_gen.py manifest assets.json
+python3 skills/questkiln/scripts/elevenlabs_gen.py sfx "short 8-bit coin pickup" -o coin.mp3 --duration 0.6
+python3 skills/questkiln/scripts/elevenlabs_gen.py manifest assets.json
 ```
 
 ## Repository layout
 
 ```
 skills/
-  gamedev-forge/
+  questkiln/
     SKILL.md                entry point
     references/             lifecycle, visual styles, Gameplay Atlas, PixelLab, ElevenLabs, manifest, import, setup
     assets/CLAUDE.template.md
-    scripts/                elevenlabs_gen.py, forge_doctor.py (stdlib only)
+    scripts/                elevenlabs_gen.py, doctor.py (stdlib only)
   pixelorama/ material-maker/ terrain3d/ jolt-physics/ three-quarks/ godot-mcp/
 docs/demo/                  screenshots of Age of Silence: Roots (© Scraphead Games, not Apache-2.0)
 tools/build-marketplace.py  regenerate the plugin's skill list
@@ -151,7 +151,7 @@ examples/assets.json        sample manifest
 
 - Built on **[awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)**
   by Abhishek Barali and contributors (Apache-2.0), installed from upstream as a dependency.
-  Gamedev Forge follows its [skill format](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/docs/SKILL-FORMAT.md).
+  QuestKiln follows its [skill format](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/docs/SKILL-FORMAT.md).
 - Mechanics reference: [Gameplay Atlas](https://gameplayatlas.loopyhop.com/), linked, not copied.
 - The tool skills document third-party open-source projects (Pixelorama, Material Maker,
   Terrain3D, Jolt Physics, three.quarks, godot-mcp). None of their code is included.

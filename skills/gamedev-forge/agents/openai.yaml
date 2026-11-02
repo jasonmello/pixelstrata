@@ -1,4 +1,0 @@
-interface:
-  display_name: "Gamedev Forge"
-  short_description: "Plan and build games with code, pixel art, audio"
-  default_prompt: "Use $gamedev-forge to plan this game: ask the visual style first."

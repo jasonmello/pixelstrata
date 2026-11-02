@@ -1,12 +1,12 @@
 {
-  "name": "gamedev-forge",
+  "name": "questkiln",
   "description": "The planning, asset and tool layer for awesome-gamedev-agent-skills: plan mode with the visual style first, a phased build lifecycle, PixelLab pixel art, ElevenLabs audio, and skills for Pixelorama, Material Maker, Terrain3D, Jolt, three.quarks and godot-mcp.",
   "version": "0.3.0",
   "author": {
     "name": "Jason Mello"
   },
-  "homepage": "https://github.com/jasonmello/gamedev-forge",
-  "repository": "https://github.com/jasonmello/gamedev-forge",
+  "homepage": "https://github.com/jasonmello/questkiln",
+  "repository": "https://github.com/jasonmello/questkiln",
   "license": "Apache-2.0",
   "keywords": [
     "gamedev",

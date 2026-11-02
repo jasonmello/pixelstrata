@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check that Gamedev Forge's three layers are ready and validate assets.json.
+"""Check that QuestKiln's three layers are ready and validate assets.json.
 
-Usage: forge_doctor.py [--manifest assets.json]
+Usage: doctor.py [--manifest assets.json]
 """
 import argparse
 import json

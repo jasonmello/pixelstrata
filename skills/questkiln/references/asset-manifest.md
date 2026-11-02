@@ -94,4 +94,4 @@ Top-level keys besides `assets`: `game`, `engine`, `style` (see `visual-styles.m
 `["farming-growth-care", "relationships-gift-allocation"]`). For a `material` entry the
 provider is `material-maker` and `path` is the export folder.
 
-`python3 scripts/forge_doctor.py --manifest assets.json` validates the file and prints a summary.
+`python3 scripts/doctor.py --manifest assets.json` validates the file and prints a summary.

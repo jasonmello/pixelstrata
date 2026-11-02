@@ -1,12 +1,12 @@
-# Gamedev Forge (português)
+# QuestKiln (português)
 
-**A camada de planejamento, assets e ferramentas para o [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).** Faça um jogo com o Claude Code do início ao fim: o awesome-gamedev ensina o agente a programar o jogo; o Gamedev Forge cuida do resto.
+**A camada de planejamento, assets e ferramentas para o [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).** Faça um jogo com o Claude Code do início ao fim: o awesome-gamedev ensina o agente a programar o jogo; o QuestKiln cuida do resto.
 
 ![Age of Silence: Roots: a vila de dia](docs/demo/roots-village-day.jpg)
 
-*Age of Silence: Roots, da Scraphead Games: um jogo de construção de vila isométrico feito com o Claude Code no Godot 4, com pixel art do PixelLab, testes pelo godot-mcp e áudio da ElevenLabs. É esse fluxo de trabalho que o Gamedev Forge empacota. Imagens © Scraphead Games, todos os direitos reservados; não estão cobertas pela licença do repositório.*
+*Age of Silence: Roots, da Scraphead Games: um jogo de construção de vila isométrico feito com o Claude Code no Godot 4, com pixel art do PixelLab, testes pelo godot-mcp e áudio da ElevenLabs. É esse fluxo de trabalho que o QuestKiln empacota. Imagens © Scraphead Games, todos os direitos reservados; não estão cobertas pela licença do repositório.*
 
-A skill de entrada `gamedev-forge`:
+A skill de entrada `questkiln`:
 
 1. **Planeja primeiro.** Sempre começa no modo de planejamento (plan mode) e pergunta **qual estilo visual** você quer. Escolhe as mecânicas principais no [Gameplay Atlas](https://gameplayatlas.loopyhop.com/) e mostra o plano, com estimativa de créditos, antes de gerar qualquer coisa.
 2. **Constrói por fases com aprovação:** Setup → Conceito → Protótipo → Vertical slice → Produção → Polimento → Lançamento.
@@ -21,8 +21,8 @@ A memória do projeto fica em arquivos (`CLAUDE.md`, `docs/gdd.md`, `assets.json
 ## Instalação (escolha **um** método)
 
 ```bash
-git clone https://github.com/jasonmello/gamedev-forge
-cd gamedev-forge && ./install.sh     # instala a dependência, faz backup de skills alteradas e adiciona MCPs que faltam
+git clone https://github.com/jasonmello/questkiln
+cd questkiln && ./install.sh     # instala a dependência, faz backup de skills alteradas e adiciona MCPs que faltam
 ```
 
 ou os dois plugins:
@@ -30,8 +30,8 @@ ou os dois plugins:
 ```bash
 claude plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
 claude plugin install gamedev@awesome-gamedev-agent-skills
-claude plugin marketplace add jasonmello/gamedev-forge
-claude plugin install gamedev-forge@gamedev-forge
+claude plugin marketplace add jasonmello/questkiln
+claude plugin install questkiln@questkiln
 ```
 
 Depois:
@@ -39,13 +39,13 @@ Depois:
 ```bash
 export PIXELLAB_API_KEY=...
 export ELEVENLABS_API_KEY=...
-python3 ~/.claude/skills/gamedev-forge/scripts/forge_doctor.py
+python3 ~/.claude/skills/questkiln/scripts/doctor.py
 ```
 
 ## Uso
 
 ```
-/gamedev-forge quero fazer um roguelike curto sobre um faroleiro
+/questkiln quero fazer um roguelike curto sobre um faroleiro
 ```
 
 PixelLab e ElevenLabs são pagos: cada geração usa os seus créditos, e os assets seguem os termos de cada serviço. Licença [Apache-2.0](LICENSE).

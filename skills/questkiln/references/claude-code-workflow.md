@@ -1,4 +1,4 @@
-# Building a game with Claude Code — the Forge lifecycle
+# Building a game with Claude Code — the QuestKiln lifecycle
 
 A game is built in **phases with gates**. Each phase has a goal, the skills and tools it loads, the
 files it leaves behind, and a gate the user must pass before the next phase. Plan mode guards
@@ -31,7 +31,7 @@ research or large asset batches so their output stays out of the main context.
 
 ## Phase 0 — Setup
 
-- `forge_doctor.py`: router, keys, MCP servers, duplicate installs.
+- `doctor.py`: router, keys, MCP servers, duplicate installs.
 - `git init` if needed, `.gitignore` for the engine (Godot: `.godot/`, `*.import` is kept),
   copy `CLAUDE.template.md` → `CLAUDE.md`.
 - Godot projects: confirm `mcp__godot__get_godot_version`. Godot is the default engine for a new
