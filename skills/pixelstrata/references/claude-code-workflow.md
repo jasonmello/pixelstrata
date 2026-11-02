@@ -1,4 +1,4 @@
-# Building a game with Claude Code — the QuestKiln lifecycle
+# Building a game with Claude Code — the PixelStrata lifecycle
 
 A game is built in **phases with gates**. Each phase has a goal, the skills and tools it loads, the
 files it leaves behind, and a gate the user must pass before the next phase. Plan mode guards

@@ -20,14 +20,14 @@ effects (outline, gradient map, drop shadow), extensions, and a **command-line e
 
 ## When to use
 
-- In the QuestKiln pipeline, between PixelLab and the engine: fix stray pixels, recolour to the game
+- In the PixelStrata pipeline, between PixelLab and the engine: fix stray pixels, recolour to the game
   palette, add a missing frame, or draw a sprite the AI can't get right.
 - The user draws their own pixel art and wants a free editor plus scripted exports.
 - Batch-exporting `.pxo` projects to spritesheets for the engine.
 
-**Not this skill:** AI generation → PixelLab via `questkiln`; exact per-pixel edits an agent
+**Not this skill:** AI generation → PixelLab via `pixelstrata`; exact per-pixel edits an agent
 can make without a GUI → PixelLab's free `pixelart_workbench`; engine import → `engine-import.md`
-in `questkiln` and the engine skill.
+in `pixelstrata` and the engine skill.
 
 ## Workflow
 
@@ -86,5 +86,5 @@ install path. An unknown flag stops the export and prints similar options.
 ## References
 
 - Repo and docs: https://github.com/Orama-Interactive/Pixelorama · https://orama-interactive.github.io/Pixelorama-Docs/
-- Related: `questkiln` (PixelLab pipeline), `create-game-assets`, `godot-animation`,
+- Related: `pixelstrata` (PixelLab pipeline), `create-game-assets`, `godot-animation`,
   `godot-tilemap`.

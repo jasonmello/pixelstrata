@@ -7,13 +7,13 @@ root = Path(__file__).resolve().parent.parent
 paths = sorted(p.parent.relative_to(root).as_posix() for p in root.glob("skills/*/SKILL.md"))
 
 marketplace = {
-    "name": "questkiln",
+    "name": "pixelstrata",
     "owner": {"name": "Jason Mello"},
     "metadata": {"description": "The planning, asset and tool layer for awesome-gamedev-agent-skills."},
     "plugins": [{
-        "name": "questkiln",
+        "name": "pixelstrata",
         "source": "./",
-        "description": f"QuestKiln: lifecycle, PixelLab art, ElevenLabs audio and {len(paths) - 1} tool skills. "
+        "description": f"PixelStrata: lifecycle, PixelLab art, ElevenLabs audio and {len(paths) - 1} tool skills. "
                        "Install gamedev@awesome-gamedev-agent-skills alongside it.",
         "strict": False,
         "skills": [f"./{p}" for p in paths],

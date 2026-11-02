@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install QuestKiln for Claude Code: its dependency (the awesome-gamedev-agent-skills router
-# and skills, from upstream), the QuestKiln skills, and the PixelLab and Godot MCP servers (only when
-# missing). QuestKiln skills that differ from an existing copy are backed up before being replaced.
+# Install PixelStrata for Claude Code: its dependency (the awesome-gamedev-agent-skills router
+# and skills, from upstream), the PixelStrata skills, and the PixelLab and Godot MCP servers (only when
+# missing). PixelStrata skills that differ from an existing copy are backed up before being replaced.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -27,12 +27,12 @@ if [ -f "$skills_dir/gamedev/SKILL.md" ] || [ -f "$skills_dir/router/SKILL.md" ]
   echo "   already installed (update with: npx skills update -g)"
 elif command -v npx >/dev/null; then
   npx -y skills add gamedev-skills/awesome-gamedev-agent-skills -a claude-code -g -y \
-    || echo "   ! install failed; see skills/questkiln/references/setup.md §1"
+    || echo "   ! install failed; see skills/pixelstrata/references/setup.md §1"
 else
   echo "   ! npx not found (Node.js 22.20+); install the dependency manually (setup.md §1)"
 fi
 
-echo "2/3 questkiln skills -> $skills_dir"
+echo "2/3 pixelstrata skills -> $skills_dir"
 mkdir -p "$skills_dir"
 for skill in "$here"/skills/*/; do
   install_skill "$skill" "$(basename "$skill")"
@@ -60,4 +60,4 @@ else
 fi
 
 [ -n "${ELEVENLABS_API_KEY:-}" ] || echo "note: export ELEVENLABS_API_KEY to enable audio generation"
-echo "done. check with: python3 $skills_dir/questkiln/scripts/doctor.py"
+echo "done. check with: python3 $skills_dir/pixelstrata/scripts/doctor.py"

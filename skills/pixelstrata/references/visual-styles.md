@@ -1,6 +1,6 @@
 # Visual style catalog
 
-The first question of every QuestKiln session (SKILL.md §0). Offer these as options, recommend one
+The first question of every PixelStrata session (SKILL.md §0). Offer these as options, recommend one
 that fits the user's idea, and record the answer in `assets.json` → `style.visual`. The choice
 decides the whole asset pipeline, so nothing is generated before it is locked.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that QuestKiln's three layers are ready and validate assets.json.
+"""Check that PixelStrata's three layers are ready and validate assets.json.
 
 Usage: doctor.py [--manifest assets.json]
 """

@@ -6,10 +6,10 @@ once install every skill twice; `doctor.py` warns about that.
 
 ## 1. Skills
 
-QuestKiln needs the router and engine/genre/discipline skills from
+PixelStrata needs the router and engine/genre/discipline skills from
 [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).
-`./install.sh` installs them from upstream when they are missing, then copies the QuestKiln skills to
-`~/.claude/skills/` (any QuestKiln skill you changed is backed up to
+`./install.sh` installs them from upstream when they are missing, then copies the PixelStrata skills to
+`~/.claude/skills/` (any PixelStrata skill you changed is backed up to
 `~/.claude/skills-backup/<timestamp>/` first). Manual install of the dependency:
 
 ```bash
@@ -21,8 +21,8 @@ As plugins instead (both, or neither):
 ```bash
 claude plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
 claude plugin install gamedev@awesome-gamedev-agent-skills
-claude plugin marketplace add jasonmello/questkiln
-claude plugin install questkiln@questkiln
+claude plugin marketplace add jasonmello/pixelstrata
+claude plugin install pixelstrata@pixelstrata
 ```
 
 ## 2. MCP servers (configured once, at user scope)
@@ -68,5 +68,5 @@ export ELEVENLABS_API_KEY=...   # add to ~/.zshrc or ~/.bashrc
 ## Check
 
 ```bash
-python3 ~/.claude/skills/questkiln/scripts/doctor.py
+python3 ~/.claude/skills/pixelstrata/scripts/doctor.py
 ```

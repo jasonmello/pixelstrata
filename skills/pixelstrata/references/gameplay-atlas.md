@@ -5,7 +5,7 @@ solo developers and small teams: 280 mechanics in 28 groups. Each entry gives a 
 the core loop in four steps, how it plays, the decisions the player weighs up, and sourced
 examples from real games.
 
-QuestKiln uses it during planning (SKILL.md §0, step 3) to choose and describe the game's core
+PixelStrata uses it during planning (SKILL.md §0, step 3) to choose and describe the game's core
 mechanics. **Link to it and read it live; do not copy its text into the project or this repo.**
 The site states no reuse licence.
 

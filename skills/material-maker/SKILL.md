@@ -25,10 +25,10 @@ materials without the UI.**
 ## When to use
 
 - A 3D game needs tileable materials: ground, walls, props, terrain layers (`terrain3d`),
-  stylized or pixel-art surfaces (`retro-3d`, `toon`, `realistic`, `pixel-3d` in QuestKiln's style catalog).
+  stylized or pixel-art surfaces (`retro-3d`, `toon`, `realistic`, `pixel-3d` in PixelStrata's style catalog).
 - Editing or batch-exporting existing `.ptex` files, or writing a custom GLSL node.
 
-**Not this skill:** sprites and 2D pixel art → PixelLab via `questkiln`; shader code inside the
+**Not this skill:** sprites and 2D pixel art → PixelLab via `pixelstrata`; shader code inside the
 engine → `shader-programming` / `godot-shaders`; 3D modelling.
 
 ## Workflow
@@ -140,4 +140,4 @@ project default.
   custom GLSL node (`.mmg`) structure, painting projects.
 - Docs: https://rodzill4.github.io/material-maker/doc/ · CLI source:
   https://github.com/RodZill4/material-maker/blob/master/parse_args.gd
-- Related: `terrain3d`, `shader-programming`, `godot-3d-essentials`, `questkiln`.
+- Related: `terrain3d`, `shader-programming`, `godot-3d-essentials`, `pixelstrata`.

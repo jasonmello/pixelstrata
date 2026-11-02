@@ -25,7 +25,7 @@ editor at [quarks.art/create](https://quarks.art/create) and loaded from JSON.
 **Not this skill:** the scene, camera and render loop → `threejs-scene-setup`; materials →
 `threejs-materials-lighting`; Godot particles (GPUParticles) → Godot skills; designing the feel
 of an impact → `game-feel`. Pixel-art flipbooks for the effect texture → PixelLab
-`vfx_workbench` via `questkiln`.
+`vfx_workbench` via `pixelstrata`.
 
 ## Workflow
 
@@ -132,6 +132,6 @@ function explodeAt(pos) {
 
 - Docs and editor: https://quarks.art · demo: https://demo.quarks.art
 - Related: `threejs-scene-setup`, `threejs-materials-lighting`, `game-feel`,
-  `performance-optimization`, `questkiln` (VFX textures).
+  `performance-optimization`, `pixelstrata` (VFX textures).
 
 *Examples are adapted from the [three.quarks README](https://github.com/Alchemist0823/three.quarks) (MIT, © 2019 Forrest Sun).*

@@ -1,5 +1,5 @@
 ---
-name: questkiln
+name: pixelstrata
 description: >
   Entry point for making a game with Claude Code end to end. Start here for any new game,
   prototype, jam entry, vertical slice or asset batch; it plans first in plan mode, asks the visual
@@ -12,9 +12,9 @@ description: >
   code question in an existing project, the gamedev router alone is enough.
 ---
 
-# QuestKiln — plan, code, art and audio in one pipeline
+# PixelStrata — plan, code, art and audio in one pipeline
 
-QuestKiln sits **above** the other game skills and decides which to use, in which order, and
+PixelStrata sits **above** the other game skills and decides which to use, in which order, and
 how their outputs connect.
 
 | Layer | Provider | Owns |
@@ -28,8 +28,8 @@ how their outputs connect.
 | Web VFX | `three-quarks` | particles for three.js |
 | Engine loop | `godot-mcp` (`mcp__godot__*`) | run, read errors, scenes, sprite import |
 
-**Ownership on overlap:** `create-game-assets` owns art direction and style bibles; QuestKiln owns
-*generating* the assets. `audio-design` owns mixing, buses and adaptive music in the engine; QuestKiln
+**Ownership on overlap:** `create-game-assets` owns art direction and style bibles; PixelStrata owns
+*generating* the assets. `audio-design` owns mixing, buses and adaptive music in the engine; PixelStrata
 owns *generating* the audio. Engine skills own APIs. Load the owner, not both, when a step belongs
 to one of them.
 
@@ -38,7 +38,7 @@ and the gameplay event that uses it. Nothing is generated that isn't in the mani
 
 ## 0. Kickoff — always plan first, always ask the visual style first
 
-Every QuestKiln session starts here. Planning before generating avoids paying in tokens and credits
+Every PixelStrata session starts here. Planning before generating avoids paying in tokens and credits
 for assets in the wrong style.
 
 1. **Enter plan mode.** In Claude Code call `EnterPlanMode` (or ask the user to press Shift+Tab).

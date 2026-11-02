@@ -1,7 +1,7 @@
-QuestKiln
+PixelStrata
 Copyright 2026 Jason Mello
 
-QuestKiln is designed to work with, but does not include, awesome-gamedev-agent-skills
+PixelStrata is designed to work with, but does not include, awesome-gamedev-agent-skills
 (https://github.com/gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, by Abhishek
 Barali and contributors). It is installed separately from upstream as a dependency.
 
@@ -26,7 +26,7 @@ License with the copyright notices below:
 The MIT License text: https://opensource.org/license/mit
 
 The assets.json manifest idea follows the asset manifest in awesome-gamedev-agent-skills'
-create-game-assets skill; QuestKiln's schema is its own.
+create-game-assets skill; PixelStrata's schema is its own.
 
 Gameplay Atlas (https://gameplayatlas.loopyhop.com/) is linked, not copied.
 
