@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: awesome-gamedev-agent-skills
+    url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/issues
+    about: Problems with the router or the engine, genre and discipline skills belong upstream.
