@@ -69,6 +69,10 @@ and what didn't. Don't call a change done from code inspection alone.
 - **"Godot not found"** → no auto-detected binary → set `GODOT_PATH`.
 - **Empty debug output** → read too early, or the project crashed at load → run again, check
   `project.godot` main scene.
+- **Only the engine banner, never your `print`/`push_error` lines** → the windowed run started
+  from the MCP server can stall after the renderer line (seen on macOS) → run it from the shell
+  instead: `godot --headless --path <project> --quit-after 300` prints the game's output and
+  errors and exits (frames, not seconds).
 - **Scene edits lost** → the editor had the scene open and saved over it → close the scene in the
   editor, or edit there instead.
 - **Broken `uid://` references after moving files** → `update_project_uids`.

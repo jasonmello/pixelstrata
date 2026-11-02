@@ -11,7 +11,8 @@ material_maker --export-material [-t|--target "<Profile>"] [-o|--output-dir <dir
                [--output-file <pattern>] [--size <px>] <files...>
 ```
 
-`--export-material` must be the first argument: the parser skips whatever comes first.
+`--export-material` must be the first argument: the parser skips whatever comes first. Use
+absolute paths for `-o` and the input files: relative ones resolve from the app's own folder.
 
 | Flag | Default | Notes |
 |------|---------|-------|
@@ -32,7 +33,7 @@ Batch example:
 
 ```bash
 material_maker --export-material -t "Godot/Godot 4 ORM" --size 1024 \
-  -o assets/materials --output-file "%n" materials/*.ptex
+  -o "$PWD/assets/materials" --output-file "%n" "$PWD"/materials/*.ptex
 ```
 
 ## Custom GLSL nodes (`.mmg`, JSON)

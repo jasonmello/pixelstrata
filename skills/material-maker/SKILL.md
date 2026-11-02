@@ -45,10 +45,11 @@ engine → `shader-programming` / `godot-shaders`; 3D modelling.
 4. **Export from the CLI:**
    ```bash
    mkdir -p assets/materials/bricks   # -o creates only the last folder
-   material_maker --export-material -t "Godot/Godot 4 ORM" -o assets/materials/bricks --size 1024 bricks.ptex
+   material_maker --export-material -t "Godot/Godot 4 ORM" -o "$PWD/assets/materials/bricks" \
+     --size 1024 "$PWD/materials/bricks.ptex"   # absolute paths: MM runs from its own folder
    ```
    It writes `<name>_albedo.png`, `_orm.png`, `_normal.png`, `_heightmap.png`, `_emission.png`
-   (only for connected inputs) plus a `.tres` ORMMaterial3D. It prints `Done` per file and exits.
+   (only for connected inputs) plus a `.tres` material. It prints `Done` per file and exits.
    It still starts the renderer, so it needs a GPU and a display session. Don't count on headless.
 5. **Import into the engine** (below), assign the material to a mesh, then check it in a lit
    scene from a gameplay distance.
@@ -98,8 +99,7 @@ More detail, CLI options and custom GLSL nodes: `references/cli-and-nodes.md`.
 
 | Target (`-t`) | Writes | Notes |
 |---------------|--------|-------|
-| `Godot/Godot 4 ORM` | PNG maps + ORMMaterial3D `.tres` | **Preferred for Godot.** ORM = R AO, G roughness, B metallic |
-| `Godot/Godot 4 Standard` | PNG maps + StandardMaterial3D `.tres` | CLI default. Its template still writes an old `format=2` `.tres`, so verify the import or use ORM |
+| `Godot/Godot 4 ORM`, `Godot/Godot 4 Standard` | PNG maps + `.tres` | In the 1.8 app both wrote the same `StandardMaterial3D` (`format=2`) reading the packed `_orm.png` by channel (R AO, G roughness, B metallic); it loads in Godot 4.7. Check the `.tres` header if you need `ORMMaterial3D` |
 | `Unity/3D`, `Unity/URP`, `Unity/HDRP` | `.mat` + `.png.meta` | URP/3D: `_metal_smoothness.png`; HDRP: `_maskmap.png` |
 | `Unreal/Unreal Engine 5` | `.py` import script | add MM's `export` dir to UE Python paths, run the script |
 | `Blender` | PNG + EXR | build with Node Wrangler "Principled Texture Setup" |
@@ -127,6 +127,8 @@ project default.
 
 ## Pitfalls (symptom → cause → remedy)
 
+- **Export lands in the app bundle or fails with `Cannot write file … (7)`** → relative `-o` or
+  input paths resolve from Material Maker's own folder → pass absolute paths.
 - **CLI prints "Using target …" with a different name** → no exact match, so it fuzzy-matched →
   pass the exact profile string from the table.
 - **A map is missing from the export** → its Material input isn't connected → connect it or accept

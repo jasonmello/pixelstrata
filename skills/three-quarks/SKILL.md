@@ -101,8 +101,8 @@ function explodeAt(pos) {
 
 ## Building blocks
 
-- **Emitter shapes:** Point, Cone, Sphere, Hemisphere, Circle, Donut, Rectangle, Grid,
-  MeshSurface.
+- **Emitter shapes:** `PointEmitter`, `ConeEmitter`, `SphereEmitter`, `HemisphereEmitter`,
+  `CircleEmitter`, `DonutEmitter`, `RectangleEmitter`, `GridEmitter`, `MeshSurfaceEmitter`.
 - **Behaviours:** SizeOverLife, ColorOverLife, SpeedOverLife, RotationOverLife,
   Rotation3DOverLife, FrameOverLife (flipbooks), ForceOverLife, GravityForce, ApplyForce, Noise,
   TurbulenceField, OrbitOverLife, LimitSpeedOverLife, ColorBySpeed, SizeBySpeed,
