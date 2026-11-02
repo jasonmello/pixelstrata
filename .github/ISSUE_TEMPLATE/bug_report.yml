@@ -1,0 +1,39 @@
+name: Bug report
+description: A skill gives wrong advice, a script fails, or the plugin does not load.
+labels: [bug]
+body:
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options:
+        - Skills CLI (npx skills add)
+        - install.sh
+        - Claude Code plugin
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or script
+      placeholder: pixelstrata, terrain3d, elevenlabs_gen.py, doctor.py...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: doctor.py output
+      description: Run `python3 ~/.claude/skills/pixelstrata/scripts/doctor.py` and paste the result. Remove API keys first.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Claude Code 2.x, Godot 4.7
