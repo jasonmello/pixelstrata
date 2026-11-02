@@ -1,9 +1,21 @@
-# Gamedev Forge
+# Gamedev Forge: Claude Code skills for making games
 
-**The planning, asset and tool layer for
-[awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).**
-Make a game with Claude Code end to end: plan, generate pixel art and audio, use the right
-open-source tools, and verify in the engine.
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Claude Code skills](https://img.shields.io/badge/Claude%20Code-agent%20skills-d97757)](https://docs.claude.com/en/docs/claude-code/skills)
+[![Godot 4](https://img.shields.io/badge/Godot-4.x-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
+[![PixelLab](https://img.shields.io/badge/pixel%20art-PixelLab-8a5cf6)](https://pixellab.ai)
+[![ElevenLabs](https://img.shields.io/badge/audio-ElevenLabs-black)](https://elevenlabs.io)
+[![GitHub stars](https://img.shields.io/github/stars/jasonmello/gamedev-forge?style=social)](https://github.com/jasonmello/gamedev-forge/stargazers)
+
+**Make a whole game with Claude Code: plan it, generate pixel-art sprites and tilesets with
+PixelLab, generate sound effects, music and voices with ElevenLabs, and build it in Godot, Unity,
+Phaser or three.js.** Gamedev Forge is an open-source Agent Skills pack (also works as a Claude
+Code plugin) that adds the planning, asset and tool layer to
+[awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).
+
+```bash
+npx skills add jasonmello/gamedev-forge
+```
 
 ![Age of Silence: Roots, a village at day built with Claude Code, PixelLab and Godot](docs/demo/roots-village-day.jpg)
 
@@ -72,6 +84,13 @@ without losing anything, which keeps token use low. Full lifecycle:
 ## Install
 
 Pick **one** method.
+
+**Skills CLI** (any agent the [`skills`](https://www.npmjs.com/package/skills) CLI supports):
+
+```bash
+npx skills add gamedev-skills/awesome-gamedev-agent-skills -a claude-code -g   # dependency
+npx skills add jasonmello/gamedev-forge -a claude-code -g
+```
 
 **Script.** It installs the awesome-gamedev dependency from upstream if missing, copies the
 Forge skills to `~/.claude/skills` (backing up any you changed), and adds missing MCP servers:
@@ -143,6 +162,23 @@ PixelLab and ElevenLabs are paid services; every generation uses your own credit
 assets follow each provider's terms for your plan. This project is not affiliated with or endorsed
 by PixelLab, ElevenLabs, Gameplay Atlas, awesome-gamedev-agent-skills or the authors of any tool
 listed above.
+
+## FAQ
+
+**Does it work without PixelLab or ElevenLabs?** Yes. Every layer degrades gracefully: without
+keys you still get the planning lifecycle, the code skills and the tool skills; asset generation
+is skipped and reported.
+
+**Which engines?** Anything the awesome-gamedev router covers (Godot, Unity, Unreal, Phaser,
+PixiJS, three.js, Bevy, Defold, LÖVE, pygame, Roblox, Ebitengine). The engine-in-the-loop checks
+(godot-mcp) and Terrain3D are Godot-specific; three.quarks is for three.js.
+
+**Does it work with other agents?** The skills follow the open
+[Agent Skills](https://agentskills.io) format, so any client that loads `SKILL.md` folders can use
+them. The plan-mode step is Claude Code specific; other clients follow the same rule without it.
+
+**Is it free?** The skills are free and open source (Apache-2.0). PixelLab and ElevenLabs bill
+your own account.
 
 ## Contributing
 
