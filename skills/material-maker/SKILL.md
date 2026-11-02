@@ -25,7 +25,7 @@ materials without the UI.**
 ## When to use
 
 - A 3D game needs tileable materials: ground, walls, props, terrain layers (`terrain3d`),
-  stylized or pixel-art surfaces (`retro-3d`, `toon`, `realistic`, `hd-2d` in Forge's style catalog).
+  stylized or pixel-art surfaces (`retro-3d`, `toon`, `realistic`, `pixel-3d` in Forge's style catalog).
 - Editing or batch-exporting existing `.ptex` files, or writing a custom GLSL node.
 
 **Not this skill:** sprites and 2D pixel art → PixelLab via `gamedev-forge`; shader code inside the

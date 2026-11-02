@@ -103,7 +103,7 @@ PixelLab style anchor.
 |-----------|------------------|-----|----------------------|---------|-----|
 | `pixel-8bit`, `pixel-16bit`, `pixel-iso` | Godot 2D | PixelLab → Pixelorama | — | Godot 2D | PixelLab `vfx_workbench` |
 | `pixel-hibit` | Godot 2D + lights | PixelLab + normal maps → Pixelorama | — | Godot 2D | `vfx_workbench` |
-| `hd-2d` | Godot 3D | PixelLab billboards | Material Maker + Terrain3D | Jolt | GPUParticles3D |
+| `pixel-3d` | Godot 3D | PixelLab billboards | Material Maker + Terrain3D | Jolt | GPUParticles3D |
 | `low-poly`, `toon`, `retro-3d`, `realistic` | Godot 3D | models (external) | Material Maker + Terrain3D | Jolt | GPUParticles3D |
 | any style, web target | three.js / Phaser | as above | Material Maker → glTF/PNG | Jolt (JoltPhysics.js) or Phaser Arcade | `three-quarks` |
 | `hand-drawn`, `voxel` | Godot | external art, `create-game-assets` | Material Maker (voxel/3D) | engine default | engine particles |

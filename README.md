@@ -67,7 +67,7 @@ Publishing to itch.io and Steam comes from the dependency's `itch-publish` and `
 ```
 "make a cozy farming game"
    └─ gamedev-forge (plan mode)
-        1. visual style?  ─► pixel-16bit · hi-bit · HD-2D · low-poly · toon · ... (references/visual-styles.md)
+        1. visual style?  ─► pixel-16bit · hi-bit · pixel-in-3D · low-poly · toon · ... (references/visual-styles.md)
         2. mechanics      ─► Gameplay Atlas: farming-*, relationships-*        (references/gameplay-atlas.md)
         3. plan           ─► stack, slice scope, assets.json draft, credit estimate ─► you approve
    └─ build in phases     ─► code: gamedev router (awesome-gamedev-agent-skills)

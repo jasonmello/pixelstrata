@@ -5,9 +5,30 @@ Gamedev Forge is designed to work with, but does not include, awesome-gamedev-ag
 (https://github.com/gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, by Abhishek
 Barali and contributors). It is installed separately from upstream as a dependency.
 
-The skills in skills/ document, but do not include code from, these third-party projects:
-Pixelorama, Material Maker, Terrain3D, Jolt Physics, three.quarks and godot-mcp (all MIT),
-and link to Gameplay Atlas (https://gameplayatlas.loopyhop.com/) without copying its content.
+The tool skills in skills/ document these third-party projects. Short code examples in them
+are adapted from each project's official documentation and examples, used under the MIT
+License with the copyright notices below:
+
+- Jolt Physics (skills/jolt-physics), Copyright 2021 Jorrit Rouwe
+  https://github.com/jrouwe/JoltPhysics (setup skeleton adapted from HelloWorld.cpp)
+- Terrain3D (skills/terrain3d), Copyright (c) 2023-2026 Cory Petkovsek, Roope Palmroos,
+  and Contributors. https://github.com/TokisanGames/Terrain3D (procedural example adapted
+  from the CodeGenerated demo)
+- three.quarks (skills/three-quarks), Copyright (c) 2019 Forrest Sun
+  https://github.com/Alchemist0823/three.quarks (examples adapted from the README)
+- Material Maker (skills/material-maker), Copyright (c) 2018-present Rodolphe Suescun and
+  contributors. https://github.com/RodZill4/material-maker
+- Pixelorama (skills/pixelorama), Copyright (c) 2019-present Orama Interactive and
+  contributors. https://github.com/Orama-Interactive/Pixelorama
+- godot-mcp (skills/godot-mcp), Copyright (c) 2025 Solomon Elias
+  https://github.com/Coding-Solo/godot-mcp
+
+The MIT License text: https://opensource.org/license/mit
+
+The assets.json manifest idea follows the asset manifest in awesome-gamedev-agent-skills'
+create-game-assets skill; Gamedev Forge's schema is its own.
+
+Gameplay Atlas (https://gameplayatlas.loopyhop.com/) is linked, not copied.
 
 PixelLab (https://pixellab.ai) and ElevenLabs (https://elevenlabs.io) are third-party
 services used through their public APIs/MCP servers. Game engine, framework, service and

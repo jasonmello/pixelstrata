@@ -10,7 +10,7 @@ decides the whole asset pipeline, so nothing is generated before it is locked.
 | `pixel-16bit` | 16-bit pixel art | SNES / Mega Drive; 16–32 px tiles, 32–64 px characters | side / low top-down | PixelLab v3 characters, standard tilesets | any 2D |
 | `pixel-hibit` | Hi-bit pixel art | modern pixel art with rich lighting, 64–128 px sprites | side / top-down | PixelLab v3/pro + `create_normal_map` for 2D lights | Godot 2D (PointLight2D), Unity 2D URP |
 | `pixel-iso` | Isometric pixel art | tactics / city builders | isometric | `create_isometric_tile`, `create_8_direction_object` | Godot TileMapLayer (isometric), Phaser |
-| `hd-2d` | HD-2D | pixel sprites in a lit 3D world, depth of field, bloom | 3D perspective, fixed angle | PixelLab sprites (billboards) + `terrain3d` + `material-maker` | Godot 3D, Unreal |
+| `pixel-3d` | Pixel sprites in 3D (2.5D) | pixel sprites in a lit 3D world, depth of field, bloom | 3D perspective, fixed angle | PixelLab sprites (billboards) + `terrain3d` + `material-maker` | Godot 3D, Unreal |
 | `hand-drawn` | Hand-drawn / painted 2D | cartoon, ink, watercolour, vector | side / top-down | not PixelLab: `create-game-assets` skill + an image generator or the user's artist | any 2D (smooth filtering) |
 | `low-poly` | Low-poly 3D | flat-shaded facets, simple palettes | any 3D | modelling tool + `material-maker` (flat colours, gradients) | Godot 3D, Unity, three.js |
 | `retro-3d` | PS1 / N64 retro 3D | low-res textures, vertex jitter, dithering, fog | any 3D | `material-maker` at 64–128 px with nearest filtering, or PixelLab textures + `shader-programming` | Godot 3D, Unity |

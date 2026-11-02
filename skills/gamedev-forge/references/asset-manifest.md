@@ -1,7 +1,9 @@
 # `assets.json` — the asset manifest
 
 One file at the game's root. Every generated asset has an entry; the agent updates `status`, `id`
-and `path` as it works. JSON (not YAML) so the bundled scripts need no dependencies.
+and `path` as it works. JSON (not YAML) so the bundled scripts need no dependencies. The idea follows
+the asset manifest in awesome-gamedev-agent-skills' `create-game-assets` skill; this schema adds
+providers, prompts and gameplay triggers for generation.
 
 ```json
 {

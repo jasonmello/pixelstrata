@@ -133,3 +133,5 @@ function explodeAt(pos) {
 - Docs and editor: https://quarks.art · demo: https://demo.quarks.art
 - Related: `threejs-scene-setup`, `threejs-materials-lighting`, `game-feel`,
   `performance-optimization`, `gamedev-forge` (VFX textures).
+
+*Examples are adapted from the [three.quarks README](https://github.com/Alchemist0823/three.quarks) (MIT, © 2019 Forrest Sun).*

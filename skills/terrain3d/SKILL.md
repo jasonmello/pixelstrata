@@ -19,7 +19,7 @@ to 32 textures and terrains from 64 m to 65.5 km across. Usable from GDScript, C
 
 ## When to use
 
-- Outdoor 3D levels: open world, survival, racing, RPG overworld, HD-2D landscapes.
+- Outdoor 3D levels: open world, survival, racing, RPG overworld, pixel-sprites-in-3D landscapes.
 - Importing a real or generated heightmap, procedural terrain from noise, runtime digging/holes.
 
 **Not this skill:** caves and overhangs (Terrain3D is a heightfield; use meshes or Zylann's
@@ -164,3 +164,5 @@ sculpting runs on the CPU.
   Terrain3DMaterial, Terrain3DAssets, Terrain3DCollision, Terrain3DInstancer).
 - Related: `godot-3d-essentials`, `material-maker`, `jolt-physics`, `procedural-gen`,
   `level-design`, `performance-optimization`.
+
+*Code examples are adapted from Terrain3D's documentation and its CodeGenerated demo (MIT, © 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors).*

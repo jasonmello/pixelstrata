@@ -127,3 +127,5 @@ The demo in HelloWorld uses 1024 for every limit. Size them for the real game.
   constraints were added or removed in between.
 - `DOUBLE_PRECISION` (`JPH_DOUBLE_PRECISION`, 5–10% slower): positions become `RVec3`, fine at
   thousands of km. Queries take a base offset.
+
+*The skeleton above is adapted from Jolt's [HelloWorld.cpp](https://github.com/jrouwe/JoltPhysics/blob/master/HelloWorld/HelloWorld.cpp) (MIT, © 2021 Jorrit Rouwe).*
