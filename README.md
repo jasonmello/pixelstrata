@@ -14,7 +14,8 @@ Code plugin) that adds the planning, asset and tool layer to
 [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).
 
 ```bash
-npx skills add jasonmello/pixelstrata
+npx skills add gamedev-skills/awesome-gamedev-agent-skills -a claude-code -g   # dependency
+npx skills add jasonmello/pixelstrata -a claude-code -g
 ```
 
 ![Age of Silence: Roots, a village at day built with Claude Code, PixelLab and Godot](docs/demo/roots-village-day.jpg)
