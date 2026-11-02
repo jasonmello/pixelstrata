@@ -145,6 +145,7 @@ skills/
   pixelorama/ material-maker/ terrain3d/ jolt-physics/ three-quarks/ godot-mcp/
 docs/demo/                  screenshots of Age of Silence: Roots (© Scraphead Games, not Apache-2.0)
 tools/build-marketplace.py  regenerate marketplace.json
+tools/check-skills.py       check skills against the Contributing rules (runs in CI)
 examples/assets.json        sample manifest
 .claude-plugin/             plugin + marketplace manifests
 ```
@@ -186,7 +187,8 @@ your own account.
 
 Issues and PRs welcome: engine import checklists, prompt patterns, new tool skills. Skills use
 frontmatter with `name` + `description` only, a body under 500 lines, and depth in `references/`.
-Run `python3 tools/build-marketplace.py` after adding a skill.
+Run `python3 tools/build-marketplace.py` after adding a skill, then `python3 tools/check-skills.py`
+(CI runs it on every pull request).
 
 ## License
 
