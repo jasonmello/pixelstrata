@@ -16,11 +16,15 @@ PROVIDERS = {"pixellab", "elevenlabs", "material-maker", "pixelorama", "manual"}
 STATUSES = {"pending", "queued", "done", "failed"}
 
 
+# Installed plugins live in plugins/cache; plugins/marketplaces only holds the catalogs' clones.
+PLUGINS = Path.home() / ".claude" / "plugins" / "cache"
+
+
 def skill_dirs():
     home = Path.home()
     yield Path.cwd() / ".claude" / "skills"
     yield home / ".claude" / "skills"
-    plugins = home / ".claude" / "plugins"
+    plugins = PLUGINS
     if plugins.is_dir():
         for p in plugins.rglob("SKILL.md"):
             yield p.parent.parent
@@ -50,12 +54,11 @@ def duplicate_skills():
     for root in roots:
         for p in root.glob("*/SKILL.md") if root.is_dir() else []:
             found.setdefault(skill_name(p), set()).add(str(root))
-    plugins = home / "plugins"
-    if plugins.is_dir():
-        for p in plugins.rglob("SKILL.md"):
+    if PLUGINS.is_dir():
+        for p in PLUGINS.rglob("SKILL.md"):
             # one plugin may keep several cached versions; count each plugin once
-            parts = p.relative_to(plugins).parts
-            found.setdefault(skill_name(p), set()).add("plugin:" + "/".join(parts[:3]))
+            parts = p.relative_to(PLUGINS).parts
+            found.setdefault(skill_name(p), set()).add("plugin:" + "/".join(parts[:2]))
     return {n: sorted(w) for n, w in found.items() if len(w) > 1}
 
 
@@ -81,8 +84,9 @@ def check_manifest(path):
             problems.append(f"{where}: unknown provider {a.get('provider')!r}")
         if a.get("status") not in STATUSES:
             problems.append(f"{where}: unknown status {a.get('status')!r}")
-        if a.get("type") == "voice" and not (a.get("params") or {}).get("voice_id"):
-            problems.append(f"{where}: voice needs params.voice_id")
+        voice_id = (a.get("params") or {}).get("voice_id") or ""
+        if a.get("type") == "voice" and (not voice_id or voice_id.startswith("<")):
+            problems.append(f"{where}: voice needs a real params.voice_id (run elevenlabs_gen.py voices)")
         key = (a.get("provider"), a.get("status"))
         counts[key] = counts.get(key, 0) + 1
     return problems, counts
@@ -95,7 +99,7 @@ def main():
     ok = True
 
     router = router_installed()
-    print(f"[{'ok' if router else '!!'}] gamedev router: {router or 'not found — see references/setup.md §1'}")
+    print(f"[{'ok' if router else '!!'}] awesome-gamedev router: {router or 'not found — see references/setup.md §1'}")
     ok &= bool(router)
 
     has_key = bool(os.environ.get("ELEVENLABS_API_KEY"))

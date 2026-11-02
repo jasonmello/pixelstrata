@@ -39,7 +39,8 @@ Depois:
 ```bash
 export PIXELLAB_API_KEY=...
 export ELEVENLABS_API_KEY=...
-python3 ~/.claude/skills/pixelstrata/scripts/doctor.py
+python3 ~/.claude/skills/pixelstrata/scripts/doctor.py   # skills CLI ou install.sh
+python3 "$(find ~/.claude/plugins/cache -path '*pixelstrata/scripts/doctor.py' | head -1)"   # plugin
 ```
 
 ## Uso

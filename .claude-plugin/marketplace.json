@@ -10,17 +10,7 @@
     {
       "name": "pixelstrata",
       "source": "./",
-      "description": "PixelStrata: lifecycle, PixelLab art, ElevenLabs audio and 6 tool skills. Install gamedev@awesome-gamedev-agent-skills alongside it.",
-      "strict": false,
-      "skills": [
-        "./skills/godot-mcp",
-        "./skills/jolt-physics",
-        "./skills/material-maker",
-        "./skills/pixelorama",
-        "./skills/pixelstrata",
-        "./skills/terrain3d",
-        "./skills/three-quarks"
-      ]
+      "description": "PixelStrata: lifecycle, PixelLab art, ElevenLabs audio and 6 tool skills. Install gamedev@awesome-gamedev-agent-skills alongside it."
     }
   ]
 }

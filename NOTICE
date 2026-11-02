@@ -10,7 +10,8 @@ are adapted from each project's official documentation and examples, used under 
 License with the copyright notices below:
 
 - Jolt Physics (skills/jolt-physics), Copyright 2021 Jorrit Rouwe
-  https://github.com/jrouwe/JoltPhysics (setup skeleton adapted from HelloWorld.cpp)
+  https://github.com/jrouwe/JoltPhysics (setup skeleton adapted from
+  HelloWorld.cpp, which upstream releases separately as CC0-1.0, © 2025 Jorrit Rouwe)
 - Terrain3D (skills/terrain3d), Copyright (c) 2023-2026 Cory Petkovsek, Roope Palmroos,
   and Contributors. https://github.com/TokisanGames/Terrain3D (procedural example adapted
   from the CodeGenerated demo)

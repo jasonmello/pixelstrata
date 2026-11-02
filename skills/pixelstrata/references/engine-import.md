@@ -1,12 +1,14 @@
 # Importing generated assets
 
-The engine skill loaded by the `gamedev` router owns the API details; this is the checklist of
+The engine skill loaded by the awesome-gamedev `router` owns the API details; this is the checklist of
 what generated pixel art and audio specifically need.
 
 ## Godot 4
 
-- Pixel art: Project Settings → Rendering → Textures → Default Texture Filter = **Nearest**;
-  Display → Window → Stretch Mode `viewport` (or `canvas_items`) with integer scaling.
+- Pixel art: Project Settings → Rendering → Textures → Canvas Textures → Default Texture Filter =
+  **Nearest** (`rendering/textures/canvas_textures/default_texture_filter=0`); Display → Window →
+  Stretch → Mode `viewport` (or `canvas_items`), Scale Mode `integer`
+  (`display/window/stretch/scale_mode="integer"`).
 - Character frames: `AnimatedSprite2D` + `SpriteFrames`, one animation per PixelLab clip and
   direction (`walk_east`, `idle_south`…). Mirror `east` with `flip_h` for side-scrollers.
 - Tilesets: `TileMapLayer` + `TileSet` atlas at the manifest's `tile_size`; set up a terrain set

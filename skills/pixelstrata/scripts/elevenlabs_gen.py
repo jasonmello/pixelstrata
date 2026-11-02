@@ -45,6 +45,9 @@ def request(method, path, body=None, query=None):
     except urllib.error.HTTPError as e:
         detail = e.read().decode(errors="replace")[:500]
         raise RuntimeError(f"{method} {path} -> HTTP {e.code}: {detail}") from None
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        reason = getattr(e, "reason", e)
+        raise RuntimeError(f"{method} {path} -> {reason}") from None
 
 
 def save(audio, out):
@@ -84,8 +87,11 @@ def gen_music(prompt, out, length=None, instrumental=False, fmt=DEFAULT_FORMAT):
 
 
 def gen_tts(text, out, voice, model="eleven_multilingual_v2", fmt=DEFAULT_FORMAT):
+    if not voice or voice.startswith("<"):
+        raise RuntimeError(f"invalid voice id {voice!r}; pick one with `voices`")
     body = {"text": text, "model_id": model}
-    save(request("POST", f"/v1/text-to-speech/{voice}", body, {"output_format": fmt}), out)
+    path = "/v1/text-to-speech/" + urllib.parse.quote(voice, safe="")
+    save(request("POST", path, body, {"output_format": fmt}), out)
     return [out]
 
 
@@ -110,14 +116,18 @@ def run_manifest(path, only=None, force=False):
         if asset.get("status") == "done" and not force:
             continue
         p = asset.get("params") or {}
-        out = os.path.join(root, asset["path"])
-        prompt = asset["prompt"]
-        print(f"[{asset['key']}] {asset['type']}: {prompt}")
+        print(f"[{asset.get('key')}] {asset['type']}: {asset.get('prompt')}")
         try:
+            if not asset.get("path") or not asset.get("prompt"):
+                raise RuntimeError("entry needs both path and prompt")
+            out = os.path.join(root, asset["path"])
+            prompt = asset["prompt"]
             if asset["type"] == "sfx":
                 full = f"{style}, {prompt}" if style else prompt
-                gen_sfx(full, out, p.get("duration"), p.get("loop", False),
-                        p.get("influence"), int(p.get("variants", 1)))
+                files = gen_sfx(full, out, p.get("duration"), p.get("loop", False),
+                                p.get("influence"), int(p.get("variants", 1)))
+                if len(files) > 1:
+                    asset["files"] = [os.path.relpath(f, root) for f in files]
             elif asset["type"] == "music":
                 gen_music(prompt, out, p.get("length"), p.get("instrumental", False))
             else:
@@ -125,7 +135,8 @@ def run_manifest(path, only=None, force=False):
                     raise RuntimeError("voice entry needs params.voice_id (run `voices`)")
                 gen_tts(prompt, out, p["voice_id"], p.get("model", "eleven_multilingual_v2"))
             asset["status"] = "done"
-        except RuntimeError as e:
+            asset.pop("error", None)
+        except (RuntimeError, ValueError) as e:
             asset["status"] = "failed"
             asset["error"] = str(e)
             failures += 1

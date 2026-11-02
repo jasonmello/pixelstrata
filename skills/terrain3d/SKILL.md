@@ -38,7 +38,7 @@ godot_voxel); small hand-built arenas (use meshes + `godot-3d-essentials`); 2D t
    `demo/Demo.tscn` (F6) to check it works. To upgrade, close Godot before replacing the folder.
 3. **Create the terrain.** Add a `Terrain3D` node, set **Data Directory** to an empty folder (one
    folder per terrain), and save `material` and `assets` as `.tres`. Region data is saved as
-   `terrain3d_XX-YY.res` files.
+   `terrain3d±XX±YY.res` files (`terrain3d_00_00.res`, `terrain3d-01_02.res`; `_` means +).
 4. **Set the scale before sculpting.** `region_size` (64–2048, default 256), `vertex_spacing`
    (1.0 = one vertex per meter; raise it for bigger, lower-poly worlds).
 5. **Textures** (format below), then **sculpt and paint** in the editor (hotkeys below).
@@ -129,8 +129,10 @@ var region := terrain.data.get_regionp(pos)
 region.set_edited(true)
 terrain.data.update_maps(Terrain3DRegion.TYPE_HEIGHT, false)
 region.set_edited(false)
-# if collision doesn't follow, rebuild that region:
-# terrain.collision.update(terrain.data.get_region_location(pos), true)
+# if collision doesn't follow: Full modes update one region
+# terrain.collision.update(terrain.data.get_region_location(pos))
+# Dynamic modes (default) recalculate the shapes around the target
+# terrain.collision.update(Vector2i.MAX, true)
 ```
 
 For bulk edits, write to `region.get_map(Terrain3DRegion.TYPE_HEIGHT)` at
@@ -155,7 +157,7 @@ false)` and then one `instancer.update_mmis()`.
 
 Forward+ (Vulkan; D3D12 since Godot 4.6) and Mobile: full support. Compatibility renderer:
 supported since 1.0 with Godot 4.4. Windows and Linux full; macOS works; Android and iOS
-experimental; Web very experimental. No lightmaps, no built-in streaming yet (planned for 1.2),
+experimental; Web very experimental. No lightmaps, no built-in streaming yet (in progress upstream, PR #675),
 sculpting runs on the CPU.
 
 ## References

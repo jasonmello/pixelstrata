@@ -6,7 +6,7 @@ decides the whole asset pipeline, so nothing is generated before it is locked.
 
 | Key | Style | Looks like | Camera | Asset pipeline | Engine fit |
 |-----|-------|-----------|--------|----------------|------------|
-| `pixel-8bit` | 8-bit pixel art | NES, Game Boy, PICO-8; 8–16 px tiles, ≤16 colours | side / top-down | PixelLab, named `palette` (pro modes), `size` 16–32 | any 2D; Godot, Phaser, LÖVE, pygame |
+| `pixel-8bit` | 8-bit pixel art | NES, Game Boy, PICO-8; 8–16 px tiles, ≤16 colours | side / top-down | PixelLab `palette` hex list (+ optional `palette_name`, pro modes), `size` 16–32 | any 2D; Godot, Phaser, LÖVE, pygame |
 | `pixel-16bit` | 16-bit pixel art | SNES / Mega Drive; 16–32 px tiles, 32–64 px characters | side / low top-down | PixelLab v3 characters, standard tilesets | any 2D |
 | `pixel-hibit` | Hi-bit pixel art | modern pixel art with rich lighting, 64–128 px sprites | side / top-down | PixelLab v3/pro + `create_normal_map` for 2D lights | Godot 2D (PointLight2D), Unity 2D URP |
 | `pixel-iso` | Isometric pixel art | tactics / city builders | isometric | `create_isometric_tile`, `create_8_direction_object` | Godot TileMapLayer (isometric), Phaser |

@@ -83,7 +83,7 @@ Beyond that use double precision (C++) or origin shifting.
 - **WorldBoundaryShape3D floor ends** → it is finite in Jolt → raise `world_boundary_shape_size`.
 - **`get_contact_impulse()` values look wrong** → they are estimates, exact only for an isolated
   pair → don't drive gameplay off exact impulses.
-- **Ghost bumps where two separate bodies meet** → edge removal only works inside one shape → merge
+- **Ghost bumps where two separate bodies meet** → edge removal only works within one body → merge
   floor pieces into one mesh/heightmap shape.
 - **Out-of-memory abort on big scenes** → fixed temporary buffer → raise
   `limits/temporary_memory_buffer_size`.

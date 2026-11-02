@@ -23,8 +23,8 @@ claude mcp add godot -e GODOT_PATH=/path/to/godot -- npx @coding-solo/godot-mcp
 ```
 
 Needs Node.js 18+ and Godot installed. `GODOT_PATH` is optional (auto-detected otherwise).
-`DEBUG=true` logs more. PixelStrata's plugin `.mcp.json` declares it already. Restart the
-client after adding it.
+`DEBUG=true` logs more. PixelStrata does not register this server for you
+(`install.sh` adds it when missing; otherwise run the command above). Restart the client after adding it.
 
 ## Tools
 

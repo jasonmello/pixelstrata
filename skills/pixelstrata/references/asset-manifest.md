@@ -25,7 +25,7 @@ providers, prompts and gameplay triggers for generation.
       "type": "character",
       "provider": "pixellab",
       "prompt": "small knight in mossy green armor with a short sword",
-      "params": { "mode": "v3", "size": 48, "view": "side", "n_directions": 4 },
+      "params": { "mode": "v3", "size": 48, "view": "side" },
       "animations": ["breathing-idle", "running-6-frames", "jumping-1", "taking-punch", "falling-back-death"],
       "path": "assets/sprites/player/",
       "status": "pending",
@@ -88,6 +88,11 @@ providers, prompts and gameplay triggers for generation.
 | `status` | yes | `pending` → `queued` → `done` / `failed` |
 | `id` | no | PixelLab character/tileset/object id, for re-download and style matching |
 | `source` | no | editable master, e.g. a Pixelorama `.pxo` or Material Maker `.ptex`, re-exported to `path` |
+| `files` | no | written by `elevenlabs_gen.py` when `params.variants` > 1: the variant files (`jump_1.mp3`, `jump_2.mp3`), which replace `path` |
+| `error` | no | written on `failed`, cleared on the next success |
+
+A `voice` entry needs a real `params.voice_id` from `elevenlabs_gen.py voices`; the
+`<voice id>` placeholder above is reported by the doctor and skipped as `failed`.
 
 Top-level keys besides `assets`: `game`, `engine`, `style` (see `visual-styles.md`, with
 `style.visual` set to a style key) and `mechanics` (Gameplay Atlas slugs, e.g.

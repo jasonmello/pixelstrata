@@ -11,11 +11,13 @@ material_maker --export-material [-t|--target "<Profile>"] [-o|--output-dir <dir
                [--output-file <pattern>] [--size <px>] <files...>
 ```
 
+`--export-material` must be the first argument: the parser skips whatever comes first.
+
 | Flag | Default | Notes |
 |------|---------|-------|
 | `--export-material` / `--export` | — | export, then quit |
 | `-t`, `--target` | `Godot/Godot 4 Standard` | inexact names are fuzzy-matched (it prints `Using target X`) |
-| `-o`, `--output-dir` | current dir | created if missing |
+| `-o`, `--output-dir` | current dir | only the last folder is created: `mkdir -p` it first |
 | `--output-file` | `%f` | `%f` file basename, `%N`/`%n` material name (`%n` lowercase_underscored), `%A`/`%a` author |
 | `--size` | 2048 | pixels, power of two |
 | `--no-splash` | — | skip the splash screen |

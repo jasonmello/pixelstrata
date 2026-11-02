@@ -42,17 +42,18 @@ in `pixelstrata` and the engine skill.
 
 ## Command line
 
-Flags from Pixelorama's `src/Main.gd` (v1.2.3). Run `Pixelorama --help` for the installed version.
+Flags from Pixelorama's `src/Main.gd` (v1.2.3). The form is `pixelorama [GODOT OPTIONS] -- [PIXELORAMA
+OPTIONS] [FILES]`: put every Pixelorama option after `--`, otherwise Godot takes `-s`, `-f`, `-d`,
+`--version` and `--help` for itself. Pixelorama stays open after exporting, so scripts pass Godot's
+`--quit` (and `--headless` without a display). `pixelorama -- --help` lists the installed flags.
 
 ```bash
 # every frame as numbered PNGs
-pixelorama art/src/player.pxo --export --output assets/sprites/player/player.png
+pixelorama --headless --quit -- art/src/player.pxo --export --output assets/sprites/player/player.png
 # one horizontal spritesheet, scaled 2x, frames 1-6 only
-pixelorama art/src/player.pxo --spritesheet --output assets/sprites/player_walk.png --frames 1-6 --scale 2
+pixelorama --headless --quit -- art/src/player.pxo --spritesheet --output assets/sprites/player_walk.png --frames 1-6 --scale 2
 # plus a JSON file describing the frames
-pixelorama art/src/player.pxo --spritesheet --json --output assets/sprites/player.png
-# on a machine without a display
-pixelorama --headless art/src/player.pxo --export --output out/player.png
+pixelorama --headless --quit -- art/src/player.pxo --spritesheet --json --output assets/sprites/player.png
 ```
 
 | Flag | Meaning |
@@ -66,8 +67,8 @@ pixelorama --headless art/src/player.pxo --export --output out/player.png
 | `--json` | also write the project's JSON data |
 | `--split-layers` | export each layer separately |
 | `--sheet_layers_as_separate_files` | with split layers, one sheet file per layer |
-| `--size`, `--framecount`, `--version` | print info and exit |
-| `--headless` | Godot's headless mode, no window |
+| `--size`, `--framecount`, `--pixelorama-version` | print info |
+| `--headless`, `--quit` | Godot options, before `--`: no window; quit after the command |
 
 The executable name depends on the platform: `Pixelorama.exe` on Windows, inside
 `Pixelorama.app/Contents/MacOS/` on macOS, the extracted binary on Linux. Ask the user for the

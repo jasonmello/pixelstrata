@@ -44,6 +44,7 @@ engine → `shader-programming` / `godot-shaders`; 3D modelling.
    you haven't seen in an example.
 4. **Export from the CLI:**
    ```bash
+   mkdir -p assets/materials/bricks   # -o creates only the last folder
    material_maker --export-material -t "Godot/Godot 4 ORM" -o assets/materials/bricks --size 1024 bricks.ptex
    ```
    It writes `<name>_albedo.png`, `_orm.png`, `_normal.png`, `_heightmap.png`, `_emission.png`
@@ -87,8 +88,8 @@ baked maps), `material_dynamic` (exported as a shader: animated, non-repeating),
 (displacement) and `material_dynamic_sky`.
 
 **Node library** (`material_maker/library/base.json`): Simple (shapes, SDF2D), Noise, Pattern,
-Filter (colorize, blend, blur, warp, normal map, make tileable, pixelize), Transform (tiler,
-tile2x2), 3D (SDF3D, Tex3D), Workflow (Create Map → Mix Maps → Output: builds normal and AO from
+Filter (colorize, blend, blur, normal map, make tileable, pixelize), Transform (tiler, warp,
+Tile 2x2), 3D (SDF3D, Tex3D), Workflow (Create Map → Mix Maps → Output: builds normal and AO from
 height), Miscellaneous (Custom Shader, Export, Auto Export, Buffer).
 
 More detail, CLI options and custom GLSL nodes: `references/cli-and-nodes.md`.

@@ -116,7 +116,8 @@ Then add the keys and MCP servers you want
 ```bash
 export PIXELLAB_API_KEY=...     # pixel art
 export ELEVENLABS_API_KEY=...   # audio
-python3 ~/.claude/skills/pixelstrata/scripts/doctor.py
+python3 ~/.claude/skills/pixelstrata/scripts/doctor.py   # skills CLI or install.sh
+python3 "$(find ~/.claude/plugins/cache -path '*pixelstrata/scripts/doctor.py' | head -1)"   # plugin
 ```
 
 ## Use
@@ -143,7 +144,7 @@ skills/
     scripts/                elevenlabs_gen.py, doctor.py (stdlib only)
   pixelorama/ material-maker/ terrain3d/ jolt-physics/ three-quarks/ godot-mcp/
 docs/demo/                  screenshots of Age of Silence: Roots (© Scraphead Games, not Apache-2.0)
-tools/build-marketplace.py  regenerate the plugin's skill list
+tools/build-marketplace.py  regenerate marketplace.json
 examples/assets.json        sample manifest
 .claude-plugin/             plugin + marketplace manifests
 ```

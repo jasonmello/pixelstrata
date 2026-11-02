@@ -3,13 +3,13 @@ name: pixelstrata
 description: >
   Entry point for making a game with Claude Code end to end. Start here for any new game,
   prototype, jam entry, vertical slice or asset batch; it plans first in plan mode, asks the visual
-  style first, picks mechanics from Gameplay Atlas, then calls the gamedev router for code. Owns
+  style first, picks mechanics from Gameplay Atlas, then calls the awesome-gamedev router for code. Owns
   asset generation and the build lifecycle: pixel art via the PixelLab MCP server, SFX, music and
   voice via ElevenLabs, an assets.json manifest, engine import and run checks via godot-mcp, and
   the companion tool skills pixelorama, material-maker, terrain3d, jolt-physics, three-quarks and
   godot-mcp. Use when the user wants to make or continue a game, or asks for sprites, walk
   cycles, tilesets, pixel-art UI, VFX, sound effects, music or voice lines for a game. For a pure
-  code question in an existing project, the gamedev router alone is enough.
+  code question in an existing project, the awesome-gamedev router alone is enough.
 ---
 
 # PixelStrata — plan, code, art and audio in one pipeline
@@ -20,7 +20,7 @@ how their outputs connect.
 | Layer | Provider | Owns |
 |-------|----------|------|
 | Lifecycle & planning | this skill | phases, gates, plan mode, style lock, manifest |
-| Code & design | `gamedev` router, named `router` in some installs (dependency: [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)) | engine detection, gameplay code, genres, disciplines, shipping |
+| Code & design | `router` skill (`gamedev:router` as a plugin; some installs rename it `gamedev`) (dependency: [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)) | engine detection, gameplay code, genres, disciplines, shipping |
 | Pixel art generation | PixelLab MCP (`mcp__pixellab__*`) | characters, animations, tilesets, props, UI, VFX sheets |
 | Pixel art editing | `pixelorama` | hand clean-up, palettes, CLI spritesheet export |
 | Audio generation | ElevenLabs (`scripts/elevenlabs_gen.py`) | SFX, music, voice lines |
@@ -68,7 +68,7 @@ straight to the router.
 python3 <skill-dir>/scripts/doctor.py
 ```
 
-It checks the `gamedev` router is installed, `ELEVENLABS_API_KEY` is set, no skill is installed
+It checks the awesome-gamedev `router` is installed, `ELEVENLABS_API_KEY` is set, no skill is installed
 twice, and `assets.json` is valid. Check the MCP tools yourself: no `mcp__pixellab__*` → no art
 generation; no `mcp__godot__*` → run Godot from the shell instead. Tell the user what is missing
 (`references/setup.md`) and continue with what works. Call `mcp__pixellab__get_balance` before a
@@ -90,7 +90,7 @@ slice → 4 Production → 5 Polish → 6 Ship**, each with a gate the user pass
 
 | Request looks like | Route |
 |--------------------|-------|
-| gameplay, engine API, bug, physics code, UI code, saving, AI, shipping | **Code** → `gamedev` router, follow it |
+| gameplay, engine API, bug, physics code, UI code, saving, AI, shipping | **Code** → awesome-gamedev `router`, follow it |
 | sprite, character, walk cycle, tileset, prop, icon, HUD art, VFX sheet | **Art** → §3 + `references/pixellab.md` |
 | fix or redraw generated pixel art, spritesheet export | `pixelorama` |
 | sound effect, music, ambience, voice | **Audio** → §4 + `references/elevenlabs.md` |

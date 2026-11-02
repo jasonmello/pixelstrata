@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate .claude-plugin/marketplace.json from every SKILL.md in skills/."""
+"""Regenerate .claude-plugin/marketplace.json from every SKILL.md in skills/.
+
+The entry lists no components: plugin.json is the manifest and Claude Code finds the skills in
+skills/ by itself. Listing them here as well makes the plugin fail to load (conflicting manifests).
+"""
 import json
 from pathlib import Path
 
@@ -15,8 +19,6 @@ marketplace = {
         "source": "./",
         "description": f"PixelStrata: lifecycle, PixelLab art, ElevenLabs audio and {len(paths) - 1} tool skills. "
                        "Install gamedev@awesome-gamedev-agent-skills alongside it.",
-        "strict": False,
-        "skills": [f"./{p}" for p in paths],
     }],
 }
 out = root / ".claude-plugin" / "marketplace.json"

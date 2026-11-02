@@ -41,8 +41,7 @@
       "params": {
         "mode": "v3",
         "size": 48,
-        "view": "side",
-        "n_directions": 4
+        "view": "side"
       },
       "animations": [
         "breathing-idle",

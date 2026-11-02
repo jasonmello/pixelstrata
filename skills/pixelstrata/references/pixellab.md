@@ -15,7 +15,7 @@ Call `get_balance` before a batch.
 | Animation | `animate_character` | template id first (1 gen/direction), then `v3` custom, then `pixminimax` for long clips |
 | Top-down terrain | `create_topdown_tileset` | two terrains per set; chain with `lower_base_tile_id` |
 | Platformer terrain | `create_sidescroller_tileset` | chaining a new top onto the same body needs `mode="pro"` |
-| Isometric | `create_isometric_tile` | `tile_shape`: thin / thick / block |
+| Isometric | `create_isometric_tile` | `tile_shape`: `"thin tile"` / `"thick tile"` / `"block"` |
 | Prop, single view | `create_map_object` | transparent up to 200×200 area; pass `background_image` to match a map |
 | Prop, rotating | `create_8_direction_object` | 10–25 gens; `style_object_id` for a matching family |
 | UI panel / HUD frame | `create_ui_asset` | 10 gens up to 256², pass `palette` / `style_image_base64` |
@@ -58,8 +58,11 @@ If an animation lands only some directions (rate limit), append the rest with th
 - One sprite size class; animations grow the canvas (a 96 px character often animates at ~132 px),
   so size collision shapes from the idle frame, not the canvas.
 - Palette: only `pro` modes and tools without a standard mode accept `palette` / `max_colors`.
-- Generate the anchor character first; derive the rest with `style_character_id` /
-  `style_object_id` / `style_image_base64`.
+- Generate the anchor character first, then match the rest to it: `create_character(mode="pro",
+  style_character_id=…)` (10–25 gens; ignored in v3 and standard), `create_character_pro_flash(style_image=…)`
+  (≈6 gens), `style_object_id` for 8-direction objects, `style_image_base64` for UI and objects.
+- v3 without a reference image always makes 8 directions; `n_directions: 4` needs `mode="standard"`
+  or a v3 reference sprite.
 
 ## Cost control
 

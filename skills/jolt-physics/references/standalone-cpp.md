@@ -13,6 +13,9 @@ FetchContent_Declare(JoltPhysics
   GIT_TAG v5.6.0
   SOURCE_SUBDIR Build)
 FetchContent_MakeAvailable(JoltPhysics)
+set(CMAKE_CXX_STANDARD 17)
+# Jolt builds with LTO on by default; match it, or GCC fails to link libJolt.a
+set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
 target_include_directories(game PUBLIC ${JoltPhysics_SOURCE_DIR}/..)
 target_link_libraries(game Jolt)
 ```
@@ -34,6 +37,8 @@ a mismatch. Include `<Jolt/Jolt.h>` before any other Jolt header.
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
 #include <Jolt/Physics/Collision/Shape/SphereShape.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
+#include <algorithm>
+#include <thread>
 using namespace JPH;
 
 namespace Layers { constexpr ObjectLayer NON_MOVING = 0, MOVING = 1, COUNT = 2; }
@@ -128,4 +133,4 @@ The demo in HelloWorld uses 1024 for every limit. Size them for the real game.
 - `DOUBLE_PRECISION` (`JPH_DOUBLE_PRECISION`, 5–10% slower): positions become `RVec3`, fine at
   thousands of km. Queries take a base offset.
 
-*The skeleton above is adapted from Jolt's [HelloWorld.cpp](https://github.com/jrouwe/JoltPhysics/blob/master/HelloWorld/HelloWorld.cpp) (MIT, © 2021 Jorrit Rouwe).*
+*The skeleton above is adapted from Jolt's [HelloWorld.cpp](https://github.com/jrouwe/JoltPhysics/blob/master/HelloWorld/HelloWorld.cpp) (CC0-1.0, public domain, © 2025 Jorrit Rouwe).*

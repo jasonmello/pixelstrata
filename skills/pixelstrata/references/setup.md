@@ -47,7 +47,7 @@ claude mcp add godot -s user -e GODOT_PATH=/path/to/godot -- npx -y @coding-solo
 
 ## 3. ElevenLabs API key
 
-Create a key at <https://elevenlabs.io/app/settings/api-keys> with Sound Effects, Music and Text
+Create a key at <https://elevenlabs.io/app/developers/api-keys> with Sound Effects, Music and Text
 to Speech access:
 
 ```bash
@@ -68,5 +68,6 @@ export ELEVENLABS_API_KEY=...   # add to ~/.zshrc or ~/.bashrc
 ## Check
 
 ```bash
-python3 ~/.claude/skills/pixelstrata/scripts/doctor.py
+python3 ~/.claude/skills/pixelstrata/scripts/doctor.py   # skills CLI or install.sh
+python3 "$(find ~/.claude/plugins/cache -path '*pixelstrata/scripts/doctor.py' | head -1)"   # plugin
 ```

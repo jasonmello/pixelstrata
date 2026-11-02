@@ -5,7 +5,7 @@
 ## How to work on this game
 
 - **Entry point:** start every request with the `pixelstrata` skill. It plans first (plan mode),
-  asks before spending PixelLab/ElevenLabs credits, and calls the `gamedev` router for code.
+  asks before spending PixelLab/ElevenLabs credits, and calls the awesome-gamedev `router` for code.
 - **Current phase:** <0 Setup | 1 Concept | 2 Prototype | 3 Vertical slice | 4 Production | 5 Polish | 6 Ship>
 - **Read first:** `docs/gdd.md` (design), `assets.json` (style + assets), `docs/devlog.md` (decisions).
   Don't re-ask anything these files already answer.
