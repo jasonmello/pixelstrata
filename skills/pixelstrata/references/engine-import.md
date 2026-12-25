@@ -26,6 +26,12 @@ what generated pixel art and audio specifically need.
 ## Phaser / PixiJS / web
 
 - Phaser: `pixelArt: true` in the game config; `this.load.spritesheet(key, url, {frameWidth, frameHeight})`.
+- Phaser's official skills ship in its npm package. After `npm install phaser`, look for
+  `node_modules/phaser/skills/`. If it exists, read `phaser4-core/SKILL.md` there first, then only
+  the skill it names for the task (tilemaps, particles, audio…). They match the installed version,
+  so where they disagree with `phaser-core` or `phaser-arcade-physics`, follow the official ones.
+  Read them in place; do not install them globally. No folder (older Phaser): use the router's
+  Phaser skills.
 - PixiJS: `TextureStyle.defaultOptions.scaleMode = 'nearest'`.
 - Browsers block audio until a user gesture — start music on the first click/keypress.
 

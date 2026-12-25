@@ -74,6 +74,7 @@ For each feature or content batch from the milestone list:
 1. **Plan** (plan mode for anything touching more than one system or spending credits).
 2. **Implement** with the minimal skills (router).
 3. **Generate** any assets it needs (manifest first).
+   Currency, drop rates, costs or difficulty changed: check them with `balance.md`.
 4. **Verify**: run the game, read errors; headless tests where they exist
    (`godot-gdscript-headless-testing`).
 5. **Commit** one feature per commit; note decisions in `devlog.md`.
@@ -86,7 +87,8 @@ of files. Review a milestone's diff with `/code-review` before calling it done.
 
 `game-feel` (juice), `camera-systems`, `audio-design` (bus mix, ducking, loudness),
 `game-ui-ux` (menus, settings, accessibility), `performance-optimization` (profile first),
-`three-quarks` / engine particles for VFX. Replace any remaining placeholder assets.
+`three-quarks` / engine particles for VFX. Run `balance.md` on the full
+economy. Replace any remaining placeholder assets.
 - **Gate:** polish checklist in `devlog.md` ticked by the user.
 
 ## Phase 6 — Ship
