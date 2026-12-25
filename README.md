@@ -133,20 +133,27 @@ python3 skills/pixelstrata/scripts/elevenlabs_gen.py sfx "short 8-bit coin picku
 python3 skills/pixelstrata/scripts/elevenlabs_gen.py manifest assets.json
 ```
 
+So does the balance simulator, which shows how long players take to reach each purchase:
+
+```bash
+python3 skills/pixelstrata/scripts/balance_sim.py economy examples/economy.json
+```
+
 ## Repository layout
 
 ```
 skills/
   pixelstrata/
     SKILL.md                entry point
-    references/             lifecycle, visual styles, Gameplay Atlas, PixelLab, ElevenLabs, manifest, import, setup
+    references/             lifecycle, visual styles, Gameplay Atlas, PixelLab, ElevenLabs, manifest, import, balance, setup
     assets/CLAUDE.template.md
-    scripts/                elevenlabs_gen.py, doctor.py (stdlib only)
+    scripts/                elevenlabs_gen.py, balance_sim.py, doctor.py (stdlib only)
   pixelorama/ material-maker/ terrain3d/ jolt-physics/ three-quarks/ godot-mcp/
 docs/demo/                  screenshots of Age of Silence: Roots (© Scraphead Games, not Apache-2.0)
 tools/build-marketplace.py  regenerate marketplace.json
 tools/check-skills.py       check skills against the Contributing rules (runs in CI)
 examples/assets.json        sample manifest
+examples/economy.json       sample economy for balance_sim.py
 .claude-plugin/             plugin + marketplace manifests
 ```
 

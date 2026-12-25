@@ -92,6 +92,8 @@ slice → 4 Production → 5 Polish → 6 Ship**, each with a gate the user pass
 |--------------------|-------|
 | gameplay, engine API, bug, physics code, UI code, saving, AI, shipping | **Code** → awesome-gamedev `router`, follow it |
 | sprite, character, walk cycle, tileset, prop, icon, HUD art, VFX sheet | **Art** → §3 + `references/pixellab.md` |
+| economy, drop rates, upgrade costs, progression or difficulty numbers | **Balance** → `references/balance.md` + `scripts/balance_sim.py` |
+| Phaser code | router, then Phaser's own skills (`references/engine-import.md` → Phaser) |
 | fix or redraw generated pixel art, spritesheet export | `pixelorama` |
 | sound effect, music, ambience, voice | **Audio** → §4 + `references/elevenlabs.md` |
 | 3D material or texture | `material-maker` |
@@ -161,6 +163,7 @@ SFX to the manifest's `trigger` events. A change is done when the game ran and t
 - `references/pixellab.md`: tool selection, cost ladder, animation templates, gotchas.
 - `references/elevenlabs.md`: SFX, music and voice prompting, formats, loudness.
 - `references/asset-manifest.md`: `assets.json` schema and an example.
-- `references/engine-import.md`: import checklists for Godot, Unity, Phaser and others.
+- `references/engine-import.md`: import checklists for Godot, Unity, Phaser and others; Phaser's official skills.
+- `references/balance.md`: checking economy, drop rates, progression and difficulty with a simulator.
 - `references/setup.md`: installing the router, MCP servers and keys.
 - `assets/CLAUDE.template.md`: per-game `CLAUDE.md` template.
